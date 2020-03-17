@@ -13,22 +13,25 @@
 package tech.pegasys.eth2signer.core.multikey.metadata;
 
 import tech.pegasys.eth2signer.core.signing.ArtifactSigner;
-import tech.pegasys.eth2signer.crypto.KeyPair;
 import tech.pegasys.eth2signer.crypto.SecretKey;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class FileRawSigningMetadata implements SigningMetadata {
 
-  private final SecretKey secretKey;
+  private final SecretKey privateKey;
 
   public FileRawSigningMetadata(
-      @JsonProperty(value = "privateKey", required = true) SecretKey secretKey) {
-    this.secretKey = secretKey;
+      @JsonProperty(value = "privateKey", required = true) SecretKey privateKey) {
+    this.privateKey = privateKey;
   }
 
   @Override
-  public ArtifactSigner createSigner() {
-    return new ArtifactSigner(new KeyPair(secretKey));
+  public ArtifactSigner createSigner(final ArtifactSignerFactory factory) {
+    return factory.create(this);
+  }
+
+  public SecretKey getPrivateKey() {
+    return privateKey;
   }
 }
