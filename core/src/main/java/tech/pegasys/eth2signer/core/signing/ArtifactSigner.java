@@ -12,25 +12,11 @@
  */
 package tech.pegasys.eth2signer.core.signing;
 
-import tech.pegasys.teku.bls.BLS;
-import tech.pegasys.teku.bls.BLSKeyPair;
-import tech.pegasys.teku.bls.BLSSignature;
-
 import org.apache.tuweni.bytes.Bytes;
 
-public class ArtifactSigner {
+public interface ArtifactSigner {
 
-  private final BLSKeyPair keyPair;
+  String getIdentifier();
 
-  public ArtifactSigner(final BLSKeyPair keyPair) {
-    this.keyPair = keyPair;
-  }
-
-  public String getIdentifier() {
-    return keyPair.getPublicKey().toString();
-  }
-
-  public BLSSignature sign(final Bytes message) {
-    return BLS.sign(keyPair.getSecretKey(), message);
-  }
+  ArtifactSignature sign(final Bytes data);
 }
