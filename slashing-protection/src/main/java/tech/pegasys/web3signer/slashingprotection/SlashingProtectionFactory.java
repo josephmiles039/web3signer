@@ -12,9 +12,11 @@
  */
 package tech.pegasys.web3signer.slashingprotection;
 
+import org.jdbi.v3.core.Jdbi;
+
 public class SlashingProtectionFactory {
 
-  public static SlashingProtection createSlashingProtection() {
-    return new NoOpSlashingProtection();
+  public static SlashingProtection createSlashingProtection(final Jdbi jdbi) {
+    return new DbSlashingProtection(jdbi);
   }
 }
