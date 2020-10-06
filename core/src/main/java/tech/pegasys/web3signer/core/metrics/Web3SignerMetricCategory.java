@@ -12,6 +12,8 @@
  */
 package tech.pegasys.web3signer.core.metrics;
 
+import tech.pegasys.web3signer.slashingprotection.SlashingMetricCategory;
+
 import java.util.EnumSet;
 import java.util.Optional;
 import java.util.Set;
@@ -34,6 +36,7 @@ public enum Web3SignerMetricCategory implements MetricCategory {
         ImmutableSet.<MetricCategory>builder()
             .addAll(EnumSet.allOf(Web3SignerMetricCategory.class))
             .addAll(EnumSet.allOf(StandardMetricCategory.class))
+            .addAll(EnumSet.allOf(SlashingMetricCategory.class))
             .build();
   }
 
