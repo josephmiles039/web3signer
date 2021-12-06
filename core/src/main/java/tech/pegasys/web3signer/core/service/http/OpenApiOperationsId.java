@@ -20,4 +20,5 @@ public enum OpenApiOperationsId {
   ETH1_LIST,
   RELOAD,
   UPCHECK,
+  KEYMANAGER_LIST
 }
